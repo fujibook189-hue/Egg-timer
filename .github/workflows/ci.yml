@@ -9,19 +9,16 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      # 1. Download a copy of the repository
       - uses: actions/checkout@v4
 
-      # 2. Lint the HTML (catches unclosed tags, invalid attributes, etc.)
-      - name: Lint HTML
-        uses: htmlhint/action-htmlhint@master
-        with:
-          files: '*.html'
-
-      # 3. Lint the JavaScript (catches bugs like unused variables or missing semicolons)
-      - name: Lint JavaScript
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install -g eslint
-      - run: eslint index.html --no-eslintrc --env browser --parser-options=ecmaVersion:2022
+
+      - name: Lint HTML
+        run: npx --yes htmlhint index.html
+
+      - name: Lint JavaScript
+        run: |
+          npm install --no-save eslint-plugin-html
+          npx --yes eslint@8 --no-eslintrc --env browser --plugin html --parser-options=ecmaVersion:2022 index.html
