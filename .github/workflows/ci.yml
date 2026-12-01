@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Lint HTML
+        run: npx --yes htmlhint index.html
+
+      - name: Lint JavaScript
+        run: |
+          npm install --no-save eslint-plugin-html
+          npx --yes eslint@8 --no-eslintrc --env browser --plugin html --parser-options=ecmaVersion:2022 index.html
