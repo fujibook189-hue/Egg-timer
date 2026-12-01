@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Download a copy of the repository
+      - uses: actions/checkout@v4
+
+      # 2. Lint the HTML (catches unclosed tags, invalid attributes, etc.)
+      - name: Lint HTML
+        uses: htmlhint/action-htmlhint@master
+        with:
+          files: '*.html'
+
+      # 3. Lint the JavaScript (catches bugs like unused variables or missing semicolons)
+      - name: Lint JavaScript
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install -g eslint
+      - run: eslint index.html --no-eslintrc --env browser --parser-options=ecmaVersion:2022
